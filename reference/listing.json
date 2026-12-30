@@ -3,13 +3,13 @@
   "_comment_summary": "Поле Summary на портале: короткая врезка под названием, лимит 500 символов, проверяется при сборке. {{MOD_COUNT}} и {{MOD_WORD}} подставляются.",
   "_comment_source_url": "Поле Source на странице мода. Уходит через edit_details вместе с summary/description/faq.",
   "source_url": "https://github.com/derneder/ru-planets-and-more",
-  "summary": "Русская локализация {{MOD_COUNT}} {{MOD_WORD}} одним пакетом: Planetaris (Ариг, Хайарион, Теллус, Красители), Eneas, Dea Dia System, Exotic Space Industries, Abacayba, Lignumis, Carna, Igrys, Арракис, Vesta, Эримос Прайм, Сфера Дайсона, Factorio Plus, Церис, Мулуна, Мошайн и другие. Сами моды не изменяются: пакет кладёт свои locale/ru поверх них через необязательные зависимости. Мода нет — ничего не ломается, локализация просто не применится.",
-  "faq": "### Мод включён, а текст всё равно английский\n\nПроверьте, что в настройках Factorio выбран русский язык интерфейса, и что\nвключены оба мода — и оригинальный, и этот пакет. Перевод накладывается\nповерх мода, поэтому сам мод должен быть установлен.\n\n### Перевод затрёт работу автора мода?\n\nНет. Там, где перевод уже есть, добавляются только недостающие строки.\nСтрока перекрывается лишь тогда, когда при сверке с английским оригиналом\nнашлась ошибка — и каждый такой случай помечен в файлах комментарием\n«ИСПРАВЛЕНИЕ» с объяснением, что и почему изменено.\n\n### Мод обновился, появились новые непереведённые строки\n\nНапишите в Discussion, добавлю. Проще всего приложить `locale/en/*.cfg`\nиз архива обновившегося мода — без английского оригинала сверка невозможна.\n\n### Почему зависимости необязательные\n\nЧтобы пакет не тянул за собой два десятка модов. Необязательная зависимость\n(`? modname`) нужна только для порядка загрузки: без неё наши строки могут\nне успеть перекрыть оригинальные.\n\n### Нашёл неточность, неверный род или падеж\n\nПишите в Discussion — поправлю. Названия модов, которых здесь нет, но которые\nиз этой же связки, тоже предлагайте.",
+  "summary": "Русская локализация {{MOD_COUNT}} {{MOD_WORD}} для Factorio 2.1. Переводы планет, диалогов Энеаса, рецептов, настроек и подсказок. Для части модов переведена только карточка в меню. Все зависимости необязательны. Для Factorio 2.0 сохранён выпуск 1.12.0.",
+  "faq": "### Какую версию выбрать?\n\nДля Factorio 2.1 установите пакет 1.14.0. Для Factorio 2.0 выберите 1.12.0 на вкладке Downloads. Ставить обе версии одновременно не нужно.\n\n### Почему остался английский текст?\n\nПроверьте, что в настройках Factorio выбран русский язык, а оригинальный мод и пакет перевода включены. В свежих версиях модов могут появиться новые строки. Если нашли пропуск, укажите в Discussion версию мода, где встретился текст, и по возможности приложите файлы из `locale/en` и `locale/ru`.\n\n### Как пакет сочетается с переводом автора?\n\nПакет дополняет встроенные переводы, исправляет ошибки и приводит названия планет в списке модов к единому виду. Файлы установленных модов остаются без изменений.\n\n### Зачем нужны необязательные зависимости?\n\nОни задают порядок загрузки. Устанавливать все моды из списка не требуется.",
   "groups": {
     "full": [
       {
         "name": "Eneas",
-        "note": "предметы, технологии, все страницы Информатрона и вся сюжетная линия: воспоминания и реплики при исследовании технологий",
+        "note": "все 377 ключей диалогов, 71 ключ Информатрона, предметы и технологии версии 1.0.10",
         "files": [
           "moon-eneas.cfg",
           "moon-eneas-dialogue.cfg",
@@ -20,12 +20,14 @@
         "name": "Abacayba, Moon of Nauvis",
         "files": [
           "abacayba.cfg"
-        ]
+        ],
+        "note": "включая рецепты итаверакса и настройку расстояния до вражеских баз"
       },
       {
         "name": "Dea Dia System",
+        "note": "порт beomyo для 2.1",
         "files": [
-          "dea-dia-system.cfg"
+          "dea-dia-system-beomyo.cfg"
         ]
       },
       {
@@ -35,36 +37,9 @@
         ]
       },
       {
-        "name": "Exotic Space Industries",
-        "note": "целиком: предметы, технологии, рецепты, интерфейс и внутренняя энциклопедия",
-        "files": [
-          "exotic-space-industries.cfg",
-          "exotic-space-industries-emt.cfg",
-          "exotic-space-industries-fueler.cfg"
-        ]
-      },
-      {
-        "name": "Carna APS",
-        "files": [
-          "carna-aps.cfg"
-        ]
-      },
-      {
         "name": "EON: Fulgora Discovered",
         "files": [
           "eon-fulgora-discovered.cfg"
-        ]
-      },
-      {
-        "name": "Canal Excavator",
-        "files": [
-          "canal-excavator.cfg"
-        ]
-      },
-      {
-        "name": "Robocharger Updated",
-        "files": [
-          "robocharger-updated.cfg"
         ]
       },
       {
@@ -87,9 +62,247 @@
       },
       {
         "name": "Planet Erimos Prime",
-        "note": "весь сюжетный режим: пять миссий, терминал, правила мода",
+        "note": "включая пять сюжетных миссий, терминал и правила мода",
         "files": [
           "planet-erimos-prime.cfg"
+        ]
+      },
+      {
+        "name": "Automatic Station Painter",
+        "files": [
+          "automatic-station-painter.cfg"
+        ]
+      },
+      {
+        "name": "Automatic Underground Pipe Connectors",
+        "files": [
+          "automatic-underground-pipe-connectors.cfg"
+        ]
+      },
+      {
+        "name": "Automatic Train Painter",
+        "files": [
+          "automatic-train-painter.cfg"
+        ]
+      },
+      {
+        "name": "Barreling Group",
+        "files": [
+          "barreling-group2.cfg"
+        ]
+      },
+      {
+        "name": "Aegis & Bellicos",
+        "files": [
+          "bellicos-and-aegis.cfg"
+        ],
+        "note": "Эгида и Белликос, включая подсказки звёздных врат"
+      },
+      {
+        "name": "Better StarMap Background",
+        "files": [
+          "better-starmap-background.cfg"
+        ]
+      },
+      {
+        "name": "Secretarybird Engineer",
+        "files": [
+          "birdengineer.cfg"
+        ]
+      },
+      {
+        "name": "Condensing agricultural tower",
+        "files": [
+          "condensing-agricultural-tower.cfg"
+        ]
+      },
+      {
+        "name": "Cosmic Social Distancing",
+        "files": [
+          "cosmic-social-distancing.cfg"
+        ]
+      },
+      {
+        "name": "Disco Science Lite",
+        "files": [
+          "disco-science-lite.cfg"
+        ]
+      },
+      {
+        "name": "Distribution Request Planner for 2.1 (Unofficial Fork)",
+        "files": [
+          "distribution-request-planner-21.cfg"
+        ]
+      },
+      {
+        "name": "Enhanced Shadows",
+        "files": [
+          "enhanced-shadows.cfg"
+        ]
+      },
+      {
+        "name": "Extra Storage Tanks: Tiny Storage Tanks",
+        "files": [
+          "est-tiny-storage-tank.cfg"
+        ]
+      },
+      {
+        "name": "Flow Control",
+        "files": [
+          "flow-control.cfg"
+        ],
+        "note": "замена немецкого текста в русской локали"
+      },
+      {
+        "name": "Inventory Mover",
+        "files": [
+          "inventory-mover.cfg"
+        ]
+      },
+      {
+        "name": "QuingKhaos' Bioprocessing Group",
+        "files": [
+          "khaosbioprocessinggroup.cfg"
+        ]
+      },
+      {
+        "name": "Kobold Engineer",
+        "files": [
+          "koboldengineer.cfg"
+        ]
+      },
+      {
+        "name": "Long-handed stack inserter",
+        "files": [
+          "long-stack-inserter.cfg"
+        ]
+      },
+      {
+        "name": "Machine Upgrades",
+        "files": [
+          "machine-upgrades.cfg"
+        ]
+      },
+      {
+        "name": "Maglev Rails",
+        "files": [
+          "maglev-straightaways.cfg"
+        ]
+      },
+      {
+        "name": "MFerrari lib",
+        "files": [
+          "mferrari-lib.cfg"
+        ]
+      },
+      {
+        "name": "Science Difficulty Overhaul: Military MK2 Science Pack",
+        "files": [
+          "militarymk2sciencepack.cfg"
+        ]
+      },
+      {
+        "name": "Minimal Electric Rails",
+        "files": [
+          "minimalist-rails.cfg"
+        ]
+      },
+      {
+        "name": "Module category defaults",
+        "files": [
+          "module-category-defaults.cfg"
+        ],
+        "note": "настройка категорий модулей"
+      },
+      {
+        "name": "Quality Glassware",
+        "files": [
+          "quality-glassware.cfg"
+        ]
+      },
+      {
+        "name": "Redrawn Space Connections",
+        "files": [
+          "redrawn-space-connections.cfg"
+        ]
+      },
+      {
+        "name": "Return Inserter",
+        "files": [
+          "return-inserter.cfg"
+        ]
+      },
+      {
+        "name": "Rocket Cargo Insertion",
+        "files": [
+          "rocketcargoinsertion.cfg"
+        ]
+      },
+      {
+        "name": "SA-T1 Atomic Tank",
+        "files": [
+          "sa-atomictank.cfg"
+        ]
+      },
+      {
+        "name": "Schall Circuit Group for 2.1",
+        "files": [
+          "schallcircuitgroup21.cfg"
+        ]
+      },
+      {
+        "name": "Schall Transport Group for 2.1",
+        "files": [
+          "schalltransportgroup21.cfg"
+        ]
+      },
+      {
+        "name": "Science group",
+        "files": [
+          "science-tab.cfg"
+        ],
+        "note": "группировка лабораторий и исследовательских пакетов"
+      },
+      {
+        "name": "Combustion Furnace",
+        "files": [
+          "skewer-combustion-furnace.cfg"
+        ]
+      },
+      {
+        "name": "Electrolyzer",
+        "files": [
+          "skewer-electrolyzer.cfg"
+        ]
+      },
+      {
+        "name": "Heating Conductor",
+        "files": [
+          "skewer-heating-conductor.cfg"
+        ]
+      },
+      {
+        "name": "Spidertron Grid Resize",
+        "files": [
+          "spidertron-grid-resize.cfg"
+        ]
+      },
+      {
+        "name": "Sun heat and cooling for Moshine",
+        "files": [
+          "sun-heat-and-cooling.cfg"
+        ]
+      },
+      {
+        "name": "Tile Upgrade Planner (Muluna Fork)",
+        "files": [
+          "tile-upgrade-planner-muluna.cfg"
+        ]
+      },
+      {
+        "name": "TrashChest",
+        "files": [
+          "trashchest.cfg"
         ]
       }
     ],
@@ -102,21 +315,20 @@
       },
       {
         "name": "Planetaris: Хайарион",
-        "note": "синхронизирован с версией 1.3.10 мода",
         "files": [
           "planetaris-hyarion.cfg"
         ]
       },
       {
         "name": "Planetaris: Теллус",
-        "note": "в том числе блок консервации предметов",
+        "note": "консервация предметов и подсказки",
         "files": [
           "planetaris-tellus.cfg"
         ]
       },
       {
         "name": "Lignumis",
-        "note": "все подсказки и настройки",
+        "note": "ремонтные комплекты, деревянные конвейеры и единицы измерения",
         "files": [
           "lignumis.cfg"
         ]
@@ -124,19 +336,15 @@
       {
         "name": "Carna",
         "files": [
-          "carna.cfg"
-        ]
+          "carna.cfg",
+          "carna-aps.cfg"
+        ],
+        "note": "включая Carna APS"
       },
       {
         "name": "Igrys",
         "files": [
           "igrys.cfg"
-        ]
-      },
-      {
-        "name": "Арракис",
-        "files": [
-          "planet-arrakis.cfg"
         ]
       },
       {
@@ -153,38 +361,291 @@
         ]
       },
       {
-        "name": "Factorio Plus",
+        "name": "Canal Excavator",
         "files": [
-          "factorioplus.cfg"
+          "canal-excavator.cfg"
         ]
       },
       {
-        "name": "SLP — Dyson Sphere Reworked",
-        "note": "перевод автора полный, добавлены только исправления",
+        "name": "Robocharger Updated",
         "files": [
-          "slp-dyson-sphere-reworked.cfg"
-        ]
-      }
-    ],
-    "nameonly": [
+          "robocharger-updated.cfg"
+        ],
+        "note": "зарядные станции МК2 и МК3"
+      },
       {
         "name": "Церис, луна Фульгоры",
         "files": [
           "cerys-moon-of-fulgora.cfg"
-        ]
+        ],
+        "note": "ссылки в описании модуля и инструктаже"
       },
       {
         "name": "Мулуна, луна Наувиса",
         "files": [
           "planet-muluna.cfg"
-        ]
+        ],
+        "note": "телескоп, спутниковый радар и настройки"
       },
       {
         "name": "Мошайн",
         "files": [
           "moshine.cfg"
+        ],
+        "note": "нейрокомпьютер, сеть процессоров и обучение ИИ"
+      },
+      {
+        "name": "Тенебрис Прайм",
+        "files": [
+          "tenebris-prime.cfg"
+        ],
+        "note": "настройки и описание биомаяка"
+      },
+      {
+        "name": "Планета Линокс",
+        "files": [
+          "linox.cfg"
+        ],
+        "note": "выбор языка и подсказки редактора чертежей"
+      },
+      {
+        "name": "SLP — Dyson Sphere Reworked",
+        "note": "исправления для порта JoeWhizer",
+        "files": [
+          "slp-dyson-sphere-reworked-fork.cfg"
         ]
       },
+      {
+        "name": "Accumulator V2",
+        "files": [
+          "accumulator-v2.cfg"
+        ],
+        "note": "общие описания берутся из Парацельсина"
+      },
+      {
+        "name": "Armoured Biters",
+        "files": [
+          "armouredbiters.cfg"
+        ]
+      },
+      {
+        "name": "Auto Deconstruct",
+        "files": [
+          "autodeconstruct.cfg"
+        ]
+      },
+      {
+        "name": "Bob's Adjustable Inserters mod",
+        "files": [
+          "bobinserters.cfg"
+        ]
+      },
+      {
+        "name": "Cargo Ships",
+        "files": [
+          "cargo-ships.cfg"
+        ]
+      },
+      {
+        "name": "Cargo Ships: Oil Rig",
+        "files": [
+          "cargo-ships-oil-rig.cfg"
+        ]
+      },
+      {
+        "name": "Updated Construction Drones - Forked",
+        "files": [
+          "construction-drones-forked.cfg"
+        ]
+      },
+      {
+        "name": "Corrundum",
+        "files": [
+          "corrundum.cfg"
+        ]
+      },
+      {
+        "name": "Crystalline Library",
+        "files": [
+          "crystalline-library.cfg"
+        ]
+      },
+      {
+        "name": "Elevated pipes",
+        "files": [
+          "elevated-pipes.cfg"
+        ]
+      },
+      {
+        "name": "Helmod: Assistant for planning your factory",
+        "files": [
+          "helmod.cfg"
+        ],
+        "note": "комбинаторы, качество, настройки и горячие клавиши"
+      },
+      {
+        "name": "Astrarium: Immersive Space",
+        "files": [
+          "immersive-space.cfg"
+        ],
+        "note": "название и заголовки подсказок Astrarium"
+      },
+      {
+        "name": "Krastorio 2",
+        "files": [
+          "krastorio2.cfg"
+        ],
+        "note": "названия рецептов с учётом исходного сырья"
+      },
+      {
+        "name": "Lex's Aircraft",
+        "files": [
+          "lex-aircraft.cfg"
+        ]
+      },
+      {
+        "name": "Manual Inventory Sorting",
+        "files": [
+          "manual-inventory-sort.cfg"
+        ]
+      },
+      {
+        "name": "Maraxsis",
+        "files": [
+          "maraxsis.cfg"
+        ],
+        "note": "рецепты и подсказки подводной фабрики"
+      },
+      {
+        "name": "Metal and Stars (beomyo)",
+        "files": [
+          "metal-and-stars-beomyo.cfg"
+        ],
+        "note": "версия beomyo, глубинное золото и 86 названий рецептов"
+      },
+      {
+        "name": "Mining Patch Planner",
+        "files": [
+          "mining-patch-planner.cfg"
+        ]
+      },
+      {
+        "name": "Module Inserter Simplified",
+        "files": [
+          "moduleinsertersimplified.cfg"
+        ]
+      },
+      {
+        "name": "Muria",
+        "files": [
+          "muria.cfg"
+        ],
+        "note": "предметы, технологии и игровые теги"
+      },
+      {
+        "name": "Paracelsin",
+        "files": [
+          "paracelsin.cfg"
+        ]
+      },
+      {
+        "name": "Planet Crucible",
+        "files": [
+          "planet-crucible.cfg"
+        ],
+        "note": "линза, настройки и совместимость с другими планетами"
+      },
+      {
+        "name": "PlanetsLib",
+        "files": [
+          "planetslib.cfg"
+        ]
+      },
+      {
+        "name": "Rate Calculator",
+        "files": [
+          "ratecalculator.cfg"
+        ]
+      },
+      {
+        "name": "Recursive Blueprints+",
+        "files": [
+          "rec-blue-plus.cfg"
+        ]
+      },
+      {
+        "name": "RPG System",
+        "files": [
+          "rpgsystem.cfg"
+        ],
+        "note": "зелья, навыки и параметры персонажа"
+      },
+      {
+        "name": "Planet Rubia",
+        "files": [
+          "rubia.cfg"
+        ]
+      },
+      {
+        "name": "Shchierbin",
+        "files": [
+          "shchierbin.cfg"
+        ],
+        "note": "пропуски, английские строки и разметка"
+      },
+      {
+        "name": "Big accumulator",
+        "files": [
+          "snouz-big-accumulator.cfg"
+        ]
+      },
+      {
+        "name": "Big solar panel",
+        "files": [
+          "snouz-big-solar-panel.cfg"
+        ]
+      },
+      {
+        "name": "Solar Matrix",
+        "files": [
+          "solarmatrix.cfg"
+        ],
+        "note": "общие описания берутся из Парацельсина"
+      },
+      {
+        "name": "Spidertron Enhancements",
+        "files": [
+          "spidertronenhancements.cfg"
+        ]
+      },
+      {
+        "name": "Spidertron Patrols",
+        "files": [
+          "spidertronpatrols.cfg"
+        ]
+      },
+      {
+        "name": "Two more Turrets",
+        "files": [
+          "twomoreturrets.cfg"
+        ],
+        "note": "пушечная турель и бонус урона"
+      },
+      {
+        "name": "Visible Planets in Space",
+        "files": [
+          "visible-planets.cfg"
+        ]
+      },
+      {
+        "name": "Krastorio 2 Spaced Out",
+        "files": [
+          "krastorio2-spaced-out.cfg"
+        ],
+        "note": "исправлены ссылки на силовую броню МК3 и МК4"
+      }
+    ],
+    "nameonly": [
       {
         "name": "Кастра Прайм",
         "files": [
@@ -192,21 +653,357 @@
         ]
       },
       {
-        "name": "Тенебрис Прайм",
+        "name": "Exotic Space Industries",
         "files": [
-          "tenebris-prime.cfg"
+          "exotic-space-industries.cfg"
         ]
       },
       {
-        "name": "Планета Линокс",
+        "name": "Factorio Plus",
         "files": [
-          "linox.cfg"
+          "factorioplus.cfg"
         ]
       },
       {
-        "name": "Терра Палус",
+        "name": "Terra Palus Next",
         "files": [
-          "terrapalus.cfg"
+          "terrapalus-updated.cfg"
+        ]
+      },
+      {
+        "name": "Alien Biomes",
+        "files": [
+          "alien-biomes.cfg"
+        ]
+      },
+      {
+        "name": "Alien Biomes Graphics",
+        "files": [
+          "alien-biomes-graphics.cfg"
+        ]
+      },
+      {
+        "name": "Assembler Group",
+        "files": [
+          "assembler-group.cfg"
+        ]
+      },
+      {
+        "name": "Mimi's graphics part 2",
+        "files": [
+          "assets-eneas.cfg"
+        ]
+      },
+      {
+        "name": "Bellicos System Graphics",
+        "files": [
+          "bellicos-and-aegis-assets.cfg"
+        ]
+      },
+      {
+        "name": "Astrarium: Star Systems",
+        "files": [
+          "better-planets.cfg"
+        ]
+      },
+      {
+        "name": "Bottleneck Lite",
+        "files": [
+          "bottlenecklite.cfg"
+        ]
+      },
+      {
+        "name": "Blueprint Manipulation Library",
+        "files": [
+          "bplib.cfg"
+        ]
+      },
+      {
+        "name": "Canal Excavator Graphics",
+        "files": [
+          "canal-excavator-graphics.cfg"
+        ]
+      },
+      {
+        "name": "Cannon/Shotgun Hit Astroid",
+        "files": [
+          "cannonshellastroidfix.cfg"
+        ]
+      },
+      {
+        "name": "Cargo Ships: Floating Electric Pole",
+        "files": [
+          "cargo-ships-floating-electric-pole.cfg"
+        ]
+      },
+      {
+        "name": "Cargo Ships Graphics",
+        "files": [
+          "cargo-ships-graphics.cfg"
+        ]
+      },
+      {
+        "name": "Carna Assets 1",
+        "files": [
+          "carna-assets.cfg"
+        ]
+      },
+      {
+        "name": "Carna Assets 2",
+        "files": [
+          "carna-assets-2.cfg"
+        ]
+      },
+      {
+        "name": "Carna Assets 3",
+        "files": [
+          "carna-assets-3.cfg"
+        ]
+      },
+      {
+        "name": "Carna Assets - Enemies",
+        "files": [
+          "carna-assets-enemies.cfg"
+        ]
+      },
+      {
+        "name": "Castra Prime Assets",
+        "files": [
+          "castra-prime-assets.cfg"
+        ]
+      },
+      {
+        "name": "Celestial Weather Next",
+        "files": [
+          "celestial-weather-additions-updated.cfg"
+        ]
+      },
+      {
+        "name": "Change Inserter Drop Lane",
+        "files": [
+          "changeinserterdroplane.cfg"
+        ]
+      },
+      {
+        "name": "Color Coded Pipe Planner",
+        "files": [
+          "color-coded-pipe-planner.cfg"
+        ]
+      },
+      {
+        "name": "colorful_biochamber",
+        "files": [
+          "colorful-biochamber.cfg"
+        ]
+      },
+      {
+        "name": "Even Distribution: Updated",
+        "files": [
+          "even-distribution-updated.cfg"
+        ]
+      },
+      {
+        "name": "Factorioplus Turret Assets",
+        "files": [
+          "factorioplus-assets-turrets.cfg"
+        ]
+      },
+      {
+        "name": "Factorio+ Vehicle Assets",
+        "files": [
+          "factorioplus-assets-vehicles.cfg"
+        ]
+      },
+      {
+        "name": "Flare Stack",
+        "files": [
+          "flare-stack.cfg"
+        ]
+      },
+      {
+        "name": "Factorio Library",
+        "files": [
+          "flib.cfg"
+        ]
+      },
+      {
+        "name": "Flow Configuration",
+        "files": [
+          "flow-config.cfg"
+        ]
+      },
+      {
+        "name": "Fluid Wagon Color Mask",
+        "files": [
+          "fluidwagoncolormask.cfg"
+        ]
+      },
+      {
+        "name": "Item Request Proxy Events",
+        "files": [
+          "item-request-proxy-events.cfg"
+        ]
+      },
+      {
+        "name": "Krastorio 2 Spaced Out Assets",
+        "files": [
+          "k2so-assets.cfg"
+        ]
+      },
+      {
+        "name": "QuingKhaos' Factorio Library",
+        "files": [
+          "khaoslib.cfg"
+        ]
+      },
+      {
+        "name": "Krastorio 2 Assets",
+        "files": [
+          "krastorio2assets.cfg"
+        ]
+      },
+      {
+        "name": "Krastorio 2 Menu Simulations",
+        "files": [
+          "krastorio2menusimulations.cfg"
+        ]
+      },
+      {
+        "name": "Metal and Stars graphics",
+        "files": [
+          "metal-and-stars-beomyo-graphics.cfg"
+        ]
+      },
+      {
+        "name": "Moshine (assets)",
+        "files": [
+          "moshine-assets.cfg"
+        ]
+      },
+      {
+        "name": "Muluna Graphics",
+        "files": [
+          "muluna-graphics.cfg"
+        ]
+      },
+      {
+        "name": "Muria Graphics",
+        "files": [
+          "muria-graphics.cfg"
+        ]
+      },
+      {
+        "name": "Astrarium: Nebulae",
+        "files": [
+          "nebulae.cfg"
+        ]
+      },
+      {
+        "name": "Paracelsin Graphics",
+        "files": [
+          "paracelsin-graphics.cfg"
+        ]
+      },
+      {
+        "name": "Protocol's Extended Runtime Event Library",
+        "files": [
+          "perel.cfg"
+        ]
+      },
+      {
+        "name": "Pipe Plus",
+        "files": [
+          "pipe-plus.cfg"
+        ]
+      },
+      {
+        "name": "Planet Crucible Assets",
+        "files": [
+          "planet-crucible-assets.cfg"
+        ]
+      },
+      {
+        "name": "Planetaris Unbounded",
+        "files": [
+          "planetaris-unbounded.cfg"
+        ]
+      },
+      {
+        "name": "Rigor Module",
+        "files": [
+          "rigor-module.cfg"
+        ]
+      },
+      {
+        "name": "Robot256's Library",
+        "files": [
+          "robot256lib.cfg"
+        ]
+      },
+      {
+        "name": "Planet Rubia Assets",
+        "files": [
+          "rubia-assets.cfg"
+        ]
+      },
+      {
+        "name": "Planet Vesta assets",
+        "files": [
+          "skewer-planet-vesta-assets.cfg"
+        ]
+      },
+      {
+        "name": "Planet Vesta assets pack 2",
+        "files": [
+          "skewer-planet-vesta-assets-2.cfg"
+        ]
+      },
+      {
+        "name": "Hypercell substation",
+        "files": [
+          "snouz-better-substation.cfg"
+        ]
+      },
+      {
+        "name": "Space Exploration Graphics Part 1",
+        "files": [
+          "space-exploration-graphics.cfg"
+        ]
+      },
+      {
+        "name": "Space Exploration Graphics Part 3",
+        "files": [
+          "space-exploration-graphics-3.cfg"
+        ]
+      },
+      {
+        "name": "Space Exploration Graphics Part 4",
+        "files": [
+          "space-exploration-graphics-4.cfg"
+        ]
+      },
+      {
+        "name": "Space Exploration Graphics Part 5",
+        "files": [
+          "space-exploration-graphics-5.cfg"
+        ]
+      },
+      {
+        "name": "Squeak Through 2",
+        "files": [
+          "squeak-through-2.cfg"
+        ]
+      },
+      {
+        "name": "VehicleSnap",
+        "files": [
+          "vehiclesnap.cfg"
+        ]
+      },
+      {
+        "name": "Module Category Compatibility",
+        "files": [
+          "zzzz-module-category-compatibility.cfg"
         ]
       }
     ]
@@ -223,6 +1020,8 @@
     "**1.9.2** — сплошная сверка против исходников всех установленных модов; сведены расхождения между Аригом и Хайарионом.",
     "**1.10.0** — Planet Erimos Prime с нуля; исправления в SLP - Dyson Sphere Reworked.",
     "**1.11.0** — Ариг и Теллус догнаны до текущих версий модов: 78 строк, которых не было ни у авторов, ни у нас.",
-    "**1.12.0** — Abacayba, Igrys, Carna и Lignumis догнаны до текущих версий; восстановлены потерянные теги иконок."
+    "**1.12.0** — Abacayba, Igrys, Carna и Lignumis догнаны до текущих версий; восстановлены потерянные теги иконок.",
+    "**1.13.0** — переход на Factorio 2.1. Дополнены переводы Мошайна, Мулуны и Planetaris. Добавлены порты Dea Dia, Terra Palus и Сферы Дайсона. Для Factorio 2.0 сохранён выпуск 1.12.0.",
+    "**1.14.0** — сверка 162 модов. Обновлены диалоги Энеаса, переведены Эгида и Белликос, дополнены «Металл и звёзды», Мараксис, Щербин, Helmod, Cargo Ships и другие моды."
   ]
 }
