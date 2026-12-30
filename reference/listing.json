@@ -4,7 +4,7 @@
   "_comment_source_url": "Поле Source на странице мода. Уходит через edit_details вместе с summary/description/faq.",
   "source_url": "https://github.com/derneder/ru-planets-and-more",
   "summary": "Русская локализация {{MOD_COUNT}} {{MOD_WORD}} для Factorio 2.1. Переводы планет, диалогов Энеаса, рецептов, настроек и подсказок. Для части модов переведена только карточка в меню. Все зависимости необязательны. Для Factorio 2.0 сохранён выпуск 1.12.0.",
-  "faq": "### Какую версию выбрать?\n\nДля Factorio 2.1 установите пакет 1.14.0. Для Factorio 2.0 выберите 1.12.0 на вкладке Downloads. Ставить обе версии одновременно не нужно.\n\n### Почему остался английский текст?\n\nПроверьте, что в настройках Factorio выбран русский язык, а оригинальный мод и пакет перевода включены. В свежих версиях модов могут появиться новые строки. Если нашли пропуск, укажите в Discussion версию мода, где встретился текст, и по возможности приложите файлы из `locale/en` и `locale/ru`.\n\n### Как пакет сочетается с переводом автора?\n\nПакет дополняет встроенные переводы, исправляет ошибки и приводит названия планет в списке модов к единому виду. Файлы установленных модов остаются без изменений.\n\n### Зачем нужны необязательные зависимости?\n\nОни задают порядок загрузки. Устанавливать все моды из списка не требуется.",
+  "faq": "### Какую версию выбрать?\n\nДля Factorio 2.1 установите пакет 1.14.1. Для Factorio 2.0 выберите 1.12.0 на вкладке Downloads. Ставить обе версии одновременно не нужно.\n\n### Почему остался английский текст?\n\nПроверьте, что в настройках Factorio выбран русский язык, а оригинальный мод и пакет перевода включены. В свежих версиях модов могут появиться новые строки. Если нашли пропуск, укажите в Discussion версию мода, где встретился текст, и по возможности приложите файлы из `locale/en` и `locale/ru`.\n\n### Как пакет сочетается с переводом автора?\n\nПакет дополняет встроенные переводы, исправляет ошибки и приводит названия планет в списке модов к единому виду. Файлы установленных модов остаются без изменений.\n\n### Зачем нужны необязательные зависимости?\n\nОни задают порядок загрузки. Устанавливать все моды из списка не требуется.",
   "groups": {
     "full": [
       {
@@ -643,15 +643,118 @@
           "krastorio2-spaced-out.cfg"
         ],
         "note": "исправлены ссылки на силовую броню МК3 и МК4"
-      }
-    ],
-    "nameonly": [
+      },
       {
         "name": "Кастра Прайм",
         "files": [
           "castra-prime.cfg"
+        ],
+        "note": "сбор данных, вражеские исследования и работа радара-глушителя"
+      },
+      {
+        "name": "Terra Palus Next",
+        "files": [
+          "terrapalus-updated.cfg"
+        ],
+        "note": "подавляющие лампы, УФ-оборудование и настройки генерации"
+      },
+      {
+        "name": "Alien Biomes",
+        "files": [
+          "alien-biomes.cfg"
+        ],
+        "note": "названия биомов и параметры генерации карты"
+      },
+      {
+        "name": "Astrarium: Star Systems",
+        "files": [
+          "better-planets.cfg"
+        ],
+        "note": "расположение планет, орбиты и звёздные врата"
+      },
+      {
+        "name": "Bottleneck Lite",
+        "files": [
+          "bottlenecklite.cfg"
         ]
       },
+      {
+        "name": "Cargo Ships: Floating Electric Pole",
+        "files": [
+          "cargo-ships-floating-electric-pole.cfg"
+        ]
+      },
+      {
+        "name": "Celestial Weather Next",
+        "files": [
+          "celestial-weather-additions-updated.cfg"
+        ],
+        "note": "названия планет, погодные эффекты и вложенные настройки"
+      },
+      {
+        "name": "Change Inserter Drop Lane",
+        "files": [
+          "changeinserterdroplane.cfg"
+        ]
+      },
+      {
+        "name": "Color Coded Pipe Planner",
+        "files": [
+          "color-coded-pipe-planner.cfg"
+        ]
+      },
+      {
+        "name": "Even Distribution: Updated",
+        "files": [
+          "even-distribution-updated.cfg"
+        ],
+        "note": "очистка инвентаря, лимиты топлива и боеприпасов"
+      },
+      {
+        "name": "Flare Stack",
+        "files": [
+          "flare-stack.cfg"
+        ]
+      },
+      {
+        "name": "Factorio Library",
+        "files": [
+          "flib.cfg"
+        ]
+      },
+      {
+        "name": "Flow Configuration",
+        "files": [
+          "flow-config.cfg"
+        ]
+      },
+      {
+        "name": "Rigor Module",
+        "files": [
+          "rigor-module.cfg"
+        ]
+      },
+      {
+        "name": "Hypercell substation",
+        "files": [
+          "snouz-better-substation.cfg"
+        ]
+      },
+      {
+        "name": "Squeak Through 2",
+        "files": [
+          "squeak-through-2.cfg"
+        ],
+        "note": "исключения и предупреждение о цепочке улучшений"
+      },
+      {
+        "name": "VehicleSnap",
+        "files": [
+          "vehiclesnap.cfg"
+        ]
+      }
+    ],
+    "nameonly": [
       {
         "name": "Exotic Space Industries",
         "files": [
@@ -662,18 +765,6 @@
         "name": "Factorio Plus",
         "files": [
           "factorioplus.cfg"
-        ]
-      },
-      {
-        "name": "Terra Palus Next",
-        "files": [
-          "terrapalus-updated.cfg"
-        ]
-      },
-      {
-        "name": "Alien Biomes",
-        "files": [
-          "alien-biomes.cfg"
         ]
       },
       {
@@ -701,18 +792,6 @@
         ]
       },
       {
-        "name": "Astrarium: Star Systems",
-        "files": [
-          "better-planets.cfg"
-        ]
-      },
-      {
-        "name": "Bottleneck Lite",
-        "files": [
-          "bottlenecklite.cfg"
-        ]
-      },
-      {
         "name": "Blueprint Manipulation Library",
         "files": [
           "bplib.cfg"
@@ -728,12 +807,6 @@
         "name": "Cannon/Shotgun Hit Astroid",
         "files": [
           "cannonshellastroidfix.cfg"
-        ]
-      },
-      {
-        "name": "Cargo Ships: Floating Electric Pole",
-        "files": [
-          "cargo-ships-floating-electric-pole.cfg"
         ]
       },
       {
@@ -773,33 +846,9 @@
         ]
       },
       {
-        "name": "Celestial Weather Next",
-        "files": [
-          "celestial-weather-additions-updated.cfg"
-        ]
-      },
-      {
-        "name": "Change Inserter Drop Lane",
-        "files": [
-          "changeinserterdroplane.cfg"
-        ]
-      },
-      {
-        "name": "Color Coded Pipe Planner",
-        "files": [
-          "color-coded-pipe-planner.cfg"
-        ]
-      },
-      {
         "name": "colorful_biochamber",
         "files": [
           "colorful-biochamber.cfg"
-        ]
-      },
-      {
-        "name": "Even Distribution: Updated",
-        "files": [
-          "even-distribution-updated.cfg"
         ]
       },
       {
@@ -812,24 +861,6 @@
         "name": "Factorio+ Vehicle Assets",
         "files": [
           "factorioplus-assets-vehicles.cfg"
-        ]
-      },
-      {
-        "name": "Flare Stack",
-        "files": [
-          "flare-stack.cfg"
-        ]
-      },
-      {
-        "name": "Factorio Library",
-        "files": [
-          "flib.cfg"
-        ]
-      },
-      {
-        "name": "Flow Configuration",
-        "files": [
-          "flow-config.cfg"
         ]
       },
       {
@@ -929,12 +960,6 @@
         ]
       },
       {
-        "name": "Rigor Module",
-        "files": [
-          "rigor-module.cfg"
-        ]
-      },
-      {
         "name": "Robot256's Library",
         "files": [
           "robot256lib.cfg"
@@ -956,12 +981,6 @@
         "name": "Planet Vesta assets pack 2",
         "files": [
           "skewer-planet-vesta-assets-2.cfg"
-        ]
-      },
-      {
-        "name": "Hypercell substation",
-        "files": [
-          "snouz-better-substation.cfg"
         ]
       },
       {
@@ -989,18 +1008,6 @@
         ]
       },
       {
-        "name": "Squeak Through 2",
-        "files": [
-          "squeak-through-2.cfg"
-        ]
-      },
-      {
-        "name": "VehicleSnap",
-        "files": [
-          "vehiclesnap.cfg"
-        ]
-      },
-      {
         "name": "Module Category Compatibility",
         "files": [
           "zzzz-module-category-compatibility.cfg"
@@ -1022,6 +1029,7 @@
     "**1.11.0** — Ариг и Теллус догнаны до текущих версий модов: 78 строк, которых не было ни у авторов, ни у нас.",
     "**1.12.0** — Abacayba, Igrys, Carna и Lignumis догнаны до текущих версий; восстановлены потерянные теги иконок.",
     "**1.13.0** — переход на Factorio 2.1. Дополнены переводы Мошайна, Мулуны и Planetaris. Добавлены порты Dea Dia, Terra Palus и Сферы Дайсона. Для Factorio 2.0 сохранён выпуск 1.12.0.",
-    "**1.14.0** — сверка 162 модов. Обновлены диалоги Энеаса, переведены Эгида и Белликос, дополнены «Металл и звёзды», Мараксис, Щербин, Helmod, Cargo Ships и другие моды."
+    "**1.14.0** — сверка 162 модов. Обновлены диалоги Энеаса, переведены Эгида и Белликос, дополнены «Металл и звёзды», Мараксис, Щербин, Helmod, Cargo Ships и другие моды.",
+    "**1.14.1** — вычитаны встроенные переводы 17 модов. Исправлены 552 игровые строки, включая подсказки Even Distribution, параметры погоды и описания технологий."
   ]
 }

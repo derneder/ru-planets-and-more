@@ -1,15 +1,15 @@
 # ru-planets-and-more
 
 **«Перевод модов: планеты и не только»** дополняет русскую локализацию
-160 модов для Factorio 2.1. В 100 модах пакет переводит или исправляет игровой
-текст, ещё в 60 — названия и описания в меню. Все зависимости необязательны.
+160 модов для Factorio 2.1. В 117 модах пакет переводит или исправляет игровой
+текст, ещё в 43 — названия и описания в меню. Все зависимости необязательны.
 Файлы установленных модов остаются без изменений.
 
 ## Версии и установка
 
 | Factorio | Версия пакета | Где взять |
 |---|---|---|
-| 2.1 | 1.14.0 | Собрать из текущих исходников командой `python3 tools/build.py` |
+| 2.1 | 1.14.1 | [На портале](https://mods.factorio.com/mod/ru-planets-and-more/downloads) или [скачать ZIP с GitHub](https://github.com/derneder/ru-planets-and-more/releases/download/v1.14.1/ru-planets-and-more_1.14.1.zip) |
 | 2.0 | 1.12.0 | [Выпуски на портале](https://mods.factorio.com/mod/ru-planets-and-more/downloads) или [исходники по тегу v1.12.0](https://github.com/derneder/ru-planets-and-more/tree/v1.12.0) |
 
 Положите ZIP нужной версии в папку `mods` без распаковки. Включите пакет,
@@ -131,7 +131,7 @@ python3 tools/publish.py --all --yes
 Выпуск версии:
 
 ```bash
-git tag v1.14.0 && git push origin v1.14.0
+git tag v1.14.1 && git push origin v1.14.1
 ```
 
 Тег обязан совпадать с версией в `mod/info.json` — иначе workflow остановится
