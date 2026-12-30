@@ -45,6 +45,25 @@ class LocaleTests(unittest.TestCase):
             self.assertEqual(value.count('__CONTROL_STYLE_BEGIN__'),
                              value.count('__CONTROL_STYLE_END__'), where)
 
+    def test_optional_mods_leave_game_tooltips_to_their_owners(self):
+        # Эти ключи описывают объекты самой игры. Условия Мулуны, Мараксиса
+        # и Cargo Ships должны появляться только при загрузке самих модов.
+        game_tooltips = {
+            'tips-and-tricks-item-description.space-science',
+            'technology-description.legendary-quality',
+            'entity-description.pump',
+        }
+        keys = {key for key, _, _ in entries()}
+        self.assertEqual(keys & game_tooltips, set())
+
+    def test_spiderling_fuel_choices_keep_lua_values(self):
+        # Регистр Yes и No задан в allowed_values мода Spidertron Patrols.
+        labels = {key: value for key, value, _ in entries()}
+        for option, expected in [('Yes', 'Да'), ('No', 'Нет')]:
+            with self.subTest(option=option):
+                key = 'string-mod-setting.sp-spiderling-requires-fuel-' + option
+                self.assertEqual(labels.get(key), expected)
+
     def test_mod_cards_use_dependency_ids(self):
         info = json.loads((ROOT / 'mod' / 'info.json').read_text(encoding='utf-8'))
         ids = {dep.removeprefix('? ') for dep in info['dependencies']}
