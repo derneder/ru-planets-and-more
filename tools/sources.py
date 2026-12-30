@@ -13,15 +13,14 @@
 Архивы ищутся в двух местах: в папке модов Factorio (то, что установлено
 в игре) и в «Загрузках» (то, что скачано браузером).
 
-Скачивать архивы из скрипта нельзя: страницы загрузки портала стоят за
-Cloudflare и отдают 403 любому клиенту, кроме браузера и самой игры.
-Поэтому --links: скрипт складывает прямые ссылки на последние версии
-недостающих модов в dist/download-mods.html и открывает её в браузере,
-где вы уже залогинены. Скачанные zip достаточно оставить в «Загрузках» —
-следующий запуск без ключей подхватит их сам.
+Для загрузки архивов нужен вход на портал. Ключ --links сверяет все
+зависимости с последними выпусками для версии игры из mod/info.json.
+Ссылки на недостающие версии открываются в браузере. Скачанные архивы
+достаточно оставить в «Загрузках» до следующего запуска скрипта.
 """
 import argparse
 import glob
+import html
 import io
 import json
 import os
@@ -43,20 +42,15 @@ PORTAL = 'https://mods.factorio.com'
 LANGS = ('en', 'ru')
 
 
-def dependencies():
-    info = json.load(io.open(os.path.join(MOD, 'info.json'), encoding='utf-8'))
-    return [d.lstrip('?!~()').strip().split(' ')[0] for d in info['dependencies']]
-
-
 def collected():
-    """Что уже лежит в original_mods: имя мода -> версия."""
+    """Все локальные версии с английским оригиналом, включая разные ветки игры."""
     out = {}
     if not os.path.isdir(OUT):
         return out
     for name in os.listdir(OUT):
         m = re.match(r'^(.*)_(\d+\.\d+\.\d+)$', name)
-        if m:
-            out[m.group(1)] = m.group(2)
+        if m and glob.glob(os.path.join(OUT, name, 'locale', 'en', '*.cfg')):
+            out.setdefault(m.group(1), set()).add(m.group(2))
     return out
 
 
@@ -101,18 +95,28 @@ def harvest():
     return mods, files, where
 
 
-def latest(names):
-    """Последние версии недостающих модов. Метаданные портал отдаёт открыто."""
+def latest(names, game, have):
+    """Ссылки на отсутствующие выпуски для нужной версии Factorio."""
     import urllib.parse
     import urllib.request
     rows = []
     for name in names:
         try:
-            meta = json.load(urllib.request.urlopen(API % urllib.parse.quote(name)))
-            rel = meta['releases'][-1]
+            with urllib.request.urlopen(API % urllib.parse.quote(name), timeout=15) as response:
+                meta = json.load(response)
+            compatible = (r for r in meta['releases']
+                          if r['info_json']['factorio_version'] == game)
+            rel = max(compatible, default=None,
+                      key=lambda r: tuple(map(int, r['version'].split('.'))))
+            if rel is None:
+                print('   %s — нет выпуска для Factorio %s' % (name, game))
+                continue
+            if rel['version'] in have.get(name, ()):
+                continue
             rows.append((meta.get('title') or name, rel['version'],
                          PORTAL + rel['download_url'], rel['file_name']))
-        except Exception:
+        except (OSError, KeyError, ValueError, TypeError) as exc:
+            print('   %s — не удалось проверить версию (%s)' % (name, exc))
             rows.append((name, '?', PORTAL + '/mod/' + name, ''))
     return rows
 
@@ -146,28 +150,30 @@ def make_page(rows):
     for title, version, url, file_name in rows:
         items.append('<li><a href="%s">%s</a><span class="v">%s</span>'
                      '<div class="f">%s</div></li>'
-                     % (url, title, version, file_name))
+                     % tuple(html.escape(s) for s in (url, title, version, file_name)))
     body = (HTML_HEAD
-            + '<h1>Моды, по которым нет исходников — %d</h1>\n' % len(rows)
-            + '<p class="note">Вы залогинены на портале, поэтому ссылки скачаются '
-              'напрямую. Браузер, скорее всего, спросит разрешение на несколько '
-              'файлов сразу — разрешите. Сохраняйте в «Загрузки», скрипт заберёт '
-              'их оттуда.</p>\n'
+            + '<h1>Моды для сверки перевода — %d</h1>\n' % len(rows)
+            + '<p class="note">Войдите на mods.factorio.com и сохраните архивы в «Загрузки». '
+              'Затем запустите <code>python3 tools/sources.py</code>. Для сверки нужны '
+              'только папки <code>locale/en</code> и <code>locale/ru</code> '
+              'внутри папки каждого мода с номером версии.</p>\n'
             + '<p><button onclick="go()">Скачать все по очереди</button></p>\n'
             + '<ol>\n' + '\n'.join(items) + '\n</ol>\n'
             + HTML_SCRIPT)
     os.makedirs(DIST, exist_ok=True)
     path = os.path.join(DIST, 'download-mods.html')
-    io.open(path, 'w', encoding='utf-8', newline='\n').write(body)
+    with io.open(path, 'w', encoding='utf-8', newline='\n') as handle:
+        handle.write(body)
     return path
 
 
 def main(argv):
-    parser = argparse.ArgumentParser(add_help=True)
-    parser.add_argument('--links', action='store_true',
-                        help='собрать и открыть страницу со ссылками на загрузку')
-    parser.add_argument('--list', action='store_true',
-                        help='только отчёт, ничего не менять')
+    parser = argparse.ArgumentParser()
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument('--links', action='store_true',
+                      help='проверить обновления и открыть ссылки для загрузки')
+    mode.add_argument('--list', action='store_true',
+                      help='только отчёт по локальным файлам, без сети')
     args = parser.parse_args(argv)
 
     if not args.list:
@@ -177,21 +183,25 @@ def main(argv):
             print('   %s' % line)
 
     have = collected()
-    deps = dependencies()
+    with io.open(os.path.join(MOD, 'info.json'), encoding='utf-8') as handle:
+        info = json.load(handle)
+    deps = [d.lstrip('?!~()').strip().split(' ')[0] for d in info['dependencies']]
     missing = [d for d in deps if d not in have]
 
     print()
-    print('Зависимостей: %d | исходники есть: %d | не хватает: %d'
+    print('Зависимостей: %d | есть хотя бы одна версия: %d | не хватает: %d'
           % (len(deps), len(deps) - len(missing), len(missing)))
     for name in missing:
         print('   нет исходника: %s' % name)
 
-    if not missing:
-        return 0
-
     if args.links:
-        path = make_page(latest(missing))
-        print()
+        game = info['factorio_version']
+        print('Сверка с порталом для Factorio %s...' % game)
+        rows = latest(deps, game, have)
+        path = make_page(rows)
+        if not rows:
+            print('Нет новых архивов для загрузки.')
+            return 0
         print('Страница со ссылками: %s' % path)
         try:
             os.startfile(path)
@@ -199,7 +209,7 @@ def main(argv):
         except AttributeError:
             import webbrowser
             webbrowser.open('file://' + path)
-    else:
+    elif missing:
         print()
         print('Открыть страницу загрузок: python3 tools/sources.py --links')
         print('Либо поставить недостающие через игру: Моды -> Установить.')
