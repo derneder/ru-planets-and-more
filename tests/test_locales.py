@@ -120,15 +120,17 @@ class LocaleTests(unittest.TestCase):
                 self.assertIn(name, ids, key)
 
     def test_markers_only_prefix_mod_titles(self):
-        markers = '○⚙🎨🎵⚒'
+        markers = '○⚙✎♪⚒'
+        # Прежние эмодзи оставляли пустой отступ в меню Factorio 2.1.28.
+        all_markers = markers + '🌐🎨🎵'
         for key, value, source in entries():
-            if not any(mark in value for mark in markers + '🌐'):
+            if not any(mark in value for mark in all_markers):
                 continue
             with self.subTest(key=key, source=source):
                 self.assertTrue(key.startswith('mod-name.'))
                 self.assertIn(value[0], markers)
                 self.assertRegex(value[1:], r'^ \S')
-                self.assertFalse(any(mark in value[1:] for mark in markers + '🌐'))
+                self.assertFalse(any(mark in value[1:] for mark in all_markers))
 
     def test_mod_title_markers_by_purpose(self):
         titles = {key.removeprefix('mod-name.'): value for key, value, _ in entries()
@@ -139,9 +141,9 @@ class LocaleTests(unittest.TestCase):
                   'Muria', 'Paracelsin', 'maraxsis', 'planet-crucible', 'rubia',
                   'secretas', 'corrundum', 'shchierbin'),
             '⚙': ('Crystalline-Library', 'PlanetsLib', 'flib'),
-            '🎨': ('Muria-Graphics', 'carna_assets', 'carna_assets_2', 'carna_assets_enemies',
+            '✎': ('Muria-Graphics', 'carna_assets', 'carna_assets_2', 'carna_assets_enemies',
                   'bellicos-and-aegis-assets', 'rubia-assets', 'visible-planets'),
-            '🎵': ('carna_assets_3',),
+            '♪': ('carna_assets_3',),
             '⚒': ('manual-inventory-sort', 'RecipeBook', 'informatron', 'planet-difficulty-tiers'),
         }
         for marker, names in examples.items():
