@@ -8,8 +8,8 @@
   1. Синтаксис всех cfg: нет строк без «=» вне секций и комментариев
   2. Дубли ключей внутри одного файла
   3. info.json: валидный JSON, есть обязательные поля
-  4. Каждой зависимости «? modname» соответствует хотя бы один файл локализации
-     (мягкое предупреждение — имена файлов не обязаны совпадать с именами модов)
+  4. Все зависимости в info.json необязательные (начинаются с «?»);
+     соответствие файлов карточке портала проверяет tools/listing.py --check
   5. Двойные слеши в переносах строк (\\\\n вместо \\n) — частая и незаметная
      ошибка, из-за которой в игре видно текст «\\n» вместо перевода строки
   6. Кодировка UTF-8 без BOM
@@ -58,7 +58,7 @@ def main():
         section = '' if 'БЕЗЫМЯННАЯ СЕКЦИЯ' in text else None
         for number, line in enumerate(text.splitlines(), 1):
             stripped = line.strip()
-            if not stripped or stripped.startswith(';'):
+            if not stripped or stripped.startswith((';', '#')):
                 continue
             if stripped.startswith('['):
                 section = stripped
@@ -72,7 +72,8 @@ def main():
                 problems += 1
 
         for (sec, key), n in find_duplicate_keys(path).items():
-            print(f'  [ДУБЛЬ] {name}: {sec} {key} встречается {n} раза')
+            label = sec or '[безымянная секция]'
+            print(f'  [ДУБЛЬ] {name}: {label} {key} встречается {n} раза')
             problems += 1
 
     info_path = os.path.join(MOD, 'info.json')

@@ -27,6 +27,10 @@ ENGINE_TAG = re.compile(
     r'|gps=[^\]]*'
     r'|space-location=[^\]]*'
     r'|quality=[^\]]*'
+    r'|shortcut=[^\]]*'
+    r'|armor=[^\]]*'
+    r'|tip=[^\]]*'
+    r'|special-item=[^\]]*'
     r')\]'
 )
 
@@ -38,21 +42,23 @@ def parse(path):
     """Читает cfg в словарь {секция: {ключ: значение}}.
 
     Порядок ключей сохраняется (обычные dict в Python 3.7+ упорядочены).
-    Комментарии (;) и пустые строки пропускаются.
+    Комментарии (; и #) и пустые строки пропускаются. Ключи до первого
+    заголовка попадают в безымянную секцию ''.
     """
     sections = {}
-    current = None
-    for raw in io.open(path, encoding='utf-8', errors='replace'):
-        line = raw.rstrip('\r\n').strip()
-        if not line or line.startswith(';'):
-            continue
-        if line.startswith('['):
-            current = line
-            sections.setdefault(current, {})
-            continue
-        if '=' in line and current is not None:
-            key, value = line.split('=', 1)
-            sections[current][key] = value
+    current = ''
+    with io.open(path, encoding='utf-8', errors='replace') as fh:
+        for raw in fh:
+            line = raw.rstrip('\r\n').strip()
+            if not line or line.startswith((';', '#')):
+                continue
+            if line.startswith('['):
+                current = line
+                sections.setdefault(current, {})
+                continue
+            if '=' in line:
+                key, value = line.split('=', 1)
+                sections.setdefault(current, {})[key] = value
     return sections
 
 
@@ -75,16 +81,17 @@ def numbers(value):
 def find_duplicate_keys(path):
     """Дубли ключей внутри одного файла (секция + ключ встречаются дважды)."""
     seen = defaultdict(int)
-    current = None
-    for raw in io.open(path, encoding='utf-8', errors='replace'):
-        line = raw.rstrip('\r\n').strip()
-        if not line or line.startswith(';'):
-            continue
-        if line.startswith('['):
-            current = line
-            continue
-        if '=' in line and current is not None:
-            seen[(current, line.split('=', 1)[0])] += 1
+    current = ''
+    with io.open(path, encoding='utf-8', errors='replace') as fh:
+        for raw in fh:
+            line = raw.rstrip('\r\n').strip()
+            if not line or line.startswith((';', '#')):
+                continue
+            if line.startswith('['):
+                current = line
+                continue
+            if '=' in line:
+                seen[(current, line.split('=', 1)[0])] += 1
     return {k: n for k, n in seen.items() if n > 1}
 
 

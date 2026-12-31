@@ -21,6 +21,9 @@ jobs:
       - name: Целостность локализации
         run: python tools/check.py
 
+      - name: Регрессионные тесты
+        run: python -m unittest discover -s tests
+
       - name: Карточка портала сходится с содержимым
         run: python tools/listing.py --check
 
