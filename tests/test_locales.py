@@ -138,15 +138,16 @@ class LocaleTests(unittest.TestCase):
         self.assertEqual(labels.get('space-location-name.tenebris'), 'Тенебрис')
         self.assertEqual(labels['mod-name.tenebris-prime'], '○ Тенебрис Прайм')
 
-    def test_vulcanus_name_in_routes_and_research(self):
-        # Ариг и Мулуна переводят Vulcanus как «Вулкан» в своих русских локалях.
-        labels = {key: value for key, value, _ in entries()}
-        for key in ('space-connection-name.vulcanus-arig',
-                    'technology-name.rocket-part-productivity-vulcanus',
-                    'technology-description.rocket-part-productivity-vulcanus',
-                    'technology-name.planetaris-vulcanus-pathological-research'):
-            with self.subTest(key=key):
-                self.assertRegex(labels.get(key, ''), r'\bВулканус[ае]?\b')
+    def test_vulcanus_matches_space_age(self):
+        # Space Age 2.1.28, [space-location-name] vulcanus=Вулкан.
+        labels = {}
+        for key, value, source in entries():
+            self.assertNotRegex(value, r'(?i)\bвулканус(?:а|у|е|ом)?\b', source)
+            labels[key] = value
+        self.assertNotIn('space-location-name.vulcanus', labels)
+        # Встроенные сообщения шаттла Линокса используют другое имя.
+        self.assertIn('[planet=vulcanus] Вулкан', labels['system.ee-shuttle-3'])
+        self.assertIn('Вулкана', labels['system.ee-shuttle-error-2'])
 
     def test_mod_title_markers_by_purpose(self):
         titles = {key.removeprefix('mod-name.'): value for key, value, _ in entries()
