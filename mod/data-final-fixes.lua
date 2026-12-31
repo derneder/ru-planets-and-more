@@ -92,7 +92,8 @@ if mods.rubia then
   recipe_description("rubia-bio-utility-science-pack", "utility-science-pack")
 end
 
--- Эти версии записывают в Факториопедию английский текст без ключа.
+-- Эти моды записывают в Факториопедию английский текст без ключа.
+-- Сверка начала исходной строки защищает от изменений в новых версиях.
 -- У альтернативных рецептов и вариантов для Cubium есть общие описания.
 local function factoriopedia(name, prefix, key)
   local recipe = data.raw.recipe[name]
@@ -102,7 +103,7 @@ local function factoriopedia(name, prefix, key)
   end
 end
 
-if mods.corrundum == "1.0.51" then
+if mods.corrundum then
   factoriopedia("electrochemical-science-pack", "Sulfur based science")
   factoriopedia("platinum-plate", "Refine platinum from")
   factoriopedia("platinum-plate-production-alt", "Refine platinum from", "platinum-plate")
@@ -136,7 +137,7 @@ if mods.corrundum == "1.0.51" then
   end
 end
 
-if mods.secretas == "1.0.38" then
+if mods.secretas then
   factoriopedia("gold-plate", "Refine gold from")
   factoriopedia("gold-plate-alt", "Refine gold from", "gold-plate")
   factoriopedia("golden-science-pack", "Refine gold into")

@@ -24,7 +24,7 @@
 | construction robot | строительный дрон |
 | flying robot frame | каркас дрона |
 | beacon | маяк |
-| accumulator | аккумуляторный блок (постройка) |
+| accumulator | аккумуляторный блок (постройка; в `Accumulator-V2` / `Paracelsin` и `snouz-big-accumulator` сохранены устоявшиеся названия встроенных переводов) |
 | battery | аккумулятор (предмет) |
 | electric pole / power pole | опора ЛЭП |
 | small electric pole | деревянная опора ЛЭП |
@@ -150,7 +150,7 @@
 | Solaris / Terminus | Солярис / Терминус |
 | Senestella | Сенестелла |
 | Nix / Circa | Никс / Цирка |
-| Mirandus-A / Neumann V | Мирандус-A / Нейман V |
+| Mirandus-A / Neumann V | Мирандус-A / Нейман V *(латинские индексы A и V)* |
 | Gaia | Гайя (Exotic Space Industries) |
 
 В [архиве для Factorio 2.0](../legacy/2.0/planet-arrakis.cfg)

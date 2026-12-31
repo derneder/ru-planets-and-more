@@ -40,6 +40,7 @@ class LocaleTests(unittest.TestCase):
                     self.assertTrue(stack, where)
                     self.assertEqual(stack.pop(), tag, where)
                 else:
+                    self.assertNotIn(tag, stack, f'вложенный тег [{tag}]: {where}')
                     stack.append(tag)
             self.assertEqual(stack, [], where)
             self.assertEqual(value.count('__CONTROL_STYLE_BEGIN__'),
@@ -142,12 +143,24 @@ class LocaleTests(unittest.TestCase):
         # Space Age 2.1.28, [space-location-name] vulcanus=Вулкан.
         labels = {}
         for key, value, source in entries():
-            self.assertNotRegex(value, r'(?i)\bвулканус(?:а|у|е|ом)?\b', source)
+            self.assertNotRegex(value, r'(?i)вулканус\w*', source)
             labels[key] = value
         self.assertNotIn('space-location-name.vulcanus', labels)
         # Встроенные сообщения шаттла Линокса используют другое имя.
         self.assertIn('[planet=vulcanus] Вулкан', labels['system.ee-shuttle-3'])
         self.assertIn('Вулкана', labels['system.ee-shuttle-error-2'])
+
+    def test_section_names_have_no_typos(self):
+        typo = re.compile(r'(?:desciption|descrption|discription|tecnology|entitiy)')
+        for path in sorted((ROOT / 'mod' / 'locale' / 'ru').glob('*.cfg')):
+            for number, line in enumerate(path.read_text(encoding='utf-8').splitlines(), 1):
+                stripped = line.strip()
+                if stripped.startswith('[') and stripped.endswith(']'):
+                    self.assertNotRegex(stripped, typo, f'{path.name}:{number}')
+
+    def test_factoriopedia_hooks_do_not_pin_patch_versions(self):
+        source = (ROOT / 'mod' / 'data-final-fixes.lua').read_text(encoding='utf-8')
+        self.assertNotRegex(source, r'mods\.(?:corrundum|secretas)\s*==\s*"')
 
     def test_mod_title_markers_by_purpose(self):
         titles = {key.removeprefix('mod-name.'): value for key, value, _ in entries()
