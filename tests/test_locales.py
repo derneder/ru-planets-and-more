@@ -118,3 +118,34 @@ class LocaleTests(unittest.TestCase):
                 self.assertIn('mod-name.Abacayba_Moon_of_Nauvis', keys)
             else:
                 self.assertIn(name, ids, key)
+
+    def test_markers_only_prefix_mod_titles(self):
+        markers = '○⚙🎨🎵⚒'
+        for key, value, source in entries():
+            if not any(mark in value for mark in markers + '🌐'):
+                continue
+            with self.subTest(key=key, source=source):
+                self.assertTrue(key.startswith('mod-name.'))
+                self.assertIn(value[0], markers)
+                self.assertRegex(value[1:], r'^ \S')
+                self.assertFalse(any(mark in value[1:] for mark in markers + '🌐'))
+
+    def test_mod_title_markers_by_purpose(self):
+        titles = {key.removeprefix('mod-name.'): value for key, value, _ in entries()
+                  if key.startswith('mod-name.')}
+        examples = {
+            '○': ('planetaris-arig', 'moon-eneas', 'dea-dia-system-beomyo', 'carna',
+                  'Abacayba_Moon_of_Nauvis', 'Abacayba-Moon-of-Nauvis', 'lignumis',
+                  'Muria', 'Paracelsin', 'maraxsis', 'planet-crucible', 'rubia',
+                  'secretas', 'corrundum', 'shchierbin'),
+            '⚙': ('Crystalline-Library', 'PlanetsLib', 'flib'),
+            '🎨': ('Muria-Graphics', 'carna_assets', 'carna_assets_2', 'carna_assets_enemies',
+                  'bellicos-and-aegis-assets', 'rubia-assets', 'visible-planets'),
+            '🎵': ('carna_assets_3',),
+            '⚒': ('manual-inventory-sort', 'RecipeBook', 'informatron', 'planet-difficulty-tiers'),
+        }
+        for marker, names in examples.items():
+            for name in names:
+                with self.subTest(name=name):
+                    self.assertTrue(titles[name].startswith(marker + ' '), titles[name])
+        self.assertEqual(titles['planetaris-dyes'], 'Planetaris: Красители')

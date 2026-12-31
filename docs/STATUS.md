@@ -1,6 +1,9 @@
 # Состояние перевода для Factorio 2.1
 
-Версия **1.15.0** проверена 31 декабря 2026 года на Factorio **2.1.28** со Space Age.
+Версия **1.15.1** для Factorio **2.1** обновляет обозначения в списке модов.
+Файлы проверены без запуска игры. Результаты игровых проверок версии 1.15.0
+приведены [ниже](#версия-1150).
+
 В исходной подборке 163 ZIP. Один из них — старый перевод 1.10.1.
 Для остальных 162 модов сверены версии в `info.json` и все переданные файлы
 `locale/en` и `locale/ru`. В списке ниже указаны установленные версии.
@@ -8,31 +11,47 @@
 
 | Что получает игрок | Модов | Ключей пакета |
 |---|---:|---:|
-| Перевод игрового текста, дополнения и исправления | 122 | 7 633 |
+| Перевод игрового текста, дополнения и исправления | 122 | 7 647 |
 | Только перевод названия или описания в меню | 40 | 80 |
-| **Вся подборка** | **162** | **7 713** |
+| **Вся подборка** | **162** | **7 727** |
 
-Ещё 398 строк относятся к шести модам вне этой подборки. Всего в пакете
-8 111 уникальных ключей в 171 файле и 168 необязательных зависимостей.
+Ещё 399 строк относятся к шести модам вне этой подборки. Всего в пакете
+8 126 уникальных ключей в 171 файле и 168 необязательных зависимостей.
 Для 126 модов пакет переводит или исправляет игровые тексты, для 42 —
 только названия и описания в меню. Одна строка может содержать целую
 страницу Информатрона.
 
 ## Установка
 
-Для Factorio 2.1 обновите перевод до 1.15.0 через меню модов или
-[скачайте ZIP с GitHub](https://github.com/derneder/ru-planets-and-more/releases/download/v1.15.0/ru-planets-and-more_1.15.0.zip).
+Для Factorio 2.1 обновите перевод до 1.15.1 через меню модов или
+[скачайте ZIP с GitHub](https://github.com/derneder/ru-planets-and-more/releases/download/v1.15.1/ru-planets-and-more_1.15.1.zip).
 При ручной установке закройте игру и замените прежнюю версию перевода
-в папке `mods` на `ru-planets-and-more_1.15.0.zip`. Распаковывать ZIP не нужно.
+в папке `mods` на `ru-planets-and-more_1.15.1.zip`. Распаковывать ZIP не нужно.
 Включите перевод в меню модов и выберите русский язык. В Windows стандартный
 путь — `%APPDATA%\Factorio\mods`. Настройки и список модов заменять не требуется.
 
-Для возврата к предыдущей версии доступен [ZIP 1.14.3](https://github.com/derneder/ru-planets-and-more/releases/download/v1.14.3/ru-planets-and-more_1.14.3.zip).
+Для возврата к предыдущей версии доступен [ZIP 1.15.0](https://github.com/derneder/ru-planets-and-more/releases/download/v1.15.0/ru-planets-and-more_1.15.0.zip).
 Для Factorio 2.0 сохранён [выпуск 1.12.0](https://mods.factorio.com/mod/ru-planets-and-more/downloads).
 В версии 2.1 перевод ориентирован на `dea-dia-system-beomyo`,
 `metal-and-stars-beomyo`, `terrapalus-updated` и
 `slp-dyson-sphere-reworked-fork`. Оригинальные версии модов для 2.0
 и Planet Arrakis остаются в [архиве ветки 2.0](../legacy/2.0).
+
+## Значки в списке модов в 1.15.1
+
+| Значок | Назначение | Модов | Пример |
+|---|---|---:|---|
+| ○ | Планеты, луны и звёздные системы | 30 | ○ Карна |
+| ⚙ | Библиотеки и общие функции для других модов | 10 | ⚙ Кристаллическая библиотека |
+| 🎨 | Графика и визуальные эффекты | 41 | 🎨 Карна — графика, часть 1 |
+| 🎵 | Музыка | 1 | 🎵 Карна — музыка |
+| ⚒ | Утилиты | 38 | ⚒ Ручная сортировка инвентаря |
+| Без значка | Другие моды | 48 | Planetaris: Красители |
+
+Значок ставится только в начале названия в `[mod-name]`, перед одним пробелом.
+У пакета с несколькими типами ресурсов учитывается основной. Например,
+вторая часть графики Карны также содержит звуки, а третья посвящена музыке.
+Два варианта идентификатора Абакайбы учитываются как один мод.
 
 ## Перевод подписей из Lua в 1.15.0
 
@@ -104,7 +123,7 @@
 [карточек модов](#названия-и-описания-в-меню) и [шести дополнительных модов](#шесть-модов-вне-подборки)
 общий ключ учтён один раз. В столбец «Проверено» входят и строки, которые
 оставлены в исходном переводе. «Правки» учитывают новые и изменённые строки
-версии 1.14.3. «В пакете» показывает число строк конкретного мода в 1.15.0.
+версии 1.14.3. «В пакете» показывает число строк конкретного мода в 1.15.1.
 
 ## Вычитка встроенного перевода в 1.14.2
 
@@ -187,6 +206,14 @@
 
 ## Проверка и ограничения
 
+### Версия 1.15.1
+
+Сверены названия 168 модов и проверено содержимое ZIP. Для 15 модов
+добавлены названия, которые раньше брались из встроенных переводов.
+Из описаний модов и описания Тенебриса убраны лишние символы.
+Отображение значков в игровом меню не проверялось. В частности, поддержка
+🎨 и 🎵 зависит от доступных в игре шрифтов.
+
 ### Версия 1.15.0
 
 - Factorio 2.1.28 с локализациями всех 162 модов вернула ожидаемые значения
@@ -261,11 +288,11 @@
 | [birdengineer](https://mods.factorio.com/mod/birdengineer/downloads) | 1.0.2 | 6 | 3 | 6 | [birdengineer.cfg](../mod/locale/ru/birdengineer.cfg) |
 | [bobinserters](https://mods.factorio.com/mod/bobinserters/downloads) | 3.0.0 | 47 | 43 | 46 | [bobinserters.cfg](../mod/locale/ru/bobinserters.cfg) |
 | [BottleneckLite](https://mods.factorio.com/mod/BottleneckLite/downloads) | 1.4.1 | 21 | 0 | 13 | [bottlenecklite.cfg](../mod/locale/ru/bottlenecklite.cfg) |
-| [canal-excavator](https://mods.factorio.com/mod/canal-excavator/downloads) | 1.14.6 | 43 | 28 | 28 | [canal-excavator.cfg](../mod/locale/ru/canal-excavator.cfg) |
+| [canal-excavator](https://mods.factorio.com/mod/canal-excavator/downloads) | 1.14.6 | 43 | 28 | 29 | [canal-excavator.cfg](../mod/locale/ru/canal-excavator.cfg) |
 | [cargo-ships](https://mods.factorio.com/mod/cargo-ships/downloads) | 2.1.9 | 78 | 21 | 45 | [cargo-ships.cfg](../mod/locale/ru/cargo-ships.cfg) |
 | [cargo-ships-floating-electric-pole](https://mods.factorio.com/mod/cargo-ships-floating-electric-pole/downloads) | 2.1.0 | 7 | 0 | 5 | [cargo-ships-floating-electric-pole.cfg](../mod/locale/ru/cargo-ships-floating-electric-pole.cfg) |
 | [cargo-ships-oil-rig](https://mods.factorio.com/mod/cargo-ships-oil-rig/downloads) | 2.1.4 | 24 | 4 | 15 | [cargo-ships-oil-rig.cfg](../mod/locale/ru/cargo-ships-oil-rig.cfg) |
-| [carna](https://mods.factorio.com/mod/carna/downloads) | 0.3.35 | 505 | 200 | 227 | [carna.cfg](../mod/locale/ru/carna.cfg), [carna-aps.cfg](../mod/locale/ru/carna-aps.cfg) |
+| [carna](https://mods.factorio.com/mod/carna/downloads) | 0.3.35 | 505 | 200 | 228 | [carna.cfg](../mod/locale/ru/carna.cfg), [carna-aps.cfg](../mod/locale/ru/carna-aps.cfg) |
 | [castra-prime](https://mods.factorio.com/mod/castra-prime/downloads) | 0.15.3 | 186 | 11 | 65 | [castra-prime.cfg](../mod/locale/ru/castra-prime.cfg) |
 | [celestial-weather-additions-updated](https://mods.factorio.com/mod/celestial-weather-additions-updated/downloads) | 1.15.1 | 289 | 7 | 109 | [celestial-weather-additions-updated.cfg](../mod/locale/ru/celestial-weather-additions-updated.cfg) |
 | [Cerys-Moon-of-Fulgora](https://mods.factorio.com/mod/Cerys-Moon-of-Fulgora/downloads) | 4.25.1 | 311 | 140 | 143 | [cerys-moon-of-fulgora.cfg](../mod/locale/ru/cerys-moon-of-fulgora.cfg) |
@@ -275,7 +302,7 @@
 | [color-coded-pipes](https://mods.factorio.com/mod/color-coded-pipes/downloads) | 1.6.4 | 85 | 0 | 56 | [color-coded-pipes.cfg](../mod/locale/ru/color-coded-pipes.cfg) |
 | [condensing-agricultural-tower](https://mods.factorio.com/mod/condensing-agricultural-tower/downloads) | 1.1.2 | 16 | 0 | 16 | [condensing-agricultural-tower.cfg](../mod/locale/ru/condensing-agricultural-tower.cfg) |
 | [Construction_Drones_Forked](https://mods.factorio.com/mod/Construction_Drones_Forked/downloads) | 1.1.23 | 33 | 3 | 35 | [construction-drones-forked.cfg](../mod/locale/ru/construction-drones-forked.cfg) |
-| [corrundum](https://mods.factorio.com/mod/corrundum/downloads) | 1.0.51 | 260 | 130 | 168 | [corrundum.cfg](../mod/locale/ru/corrundum.cfg) |
+| [corrundum](https://mods.factorio.com/mod/corrundum/downloads) | 1.0.51 | 260 | 130 | 169 | [corrundum.cfg](../mod/locale/ru/corrundum.cfg) |
 | [Cosmic-Social-Distancing](https://mods.factorio.com/mod/Cosmic-Social-Distancing/downloads) | 1.2.2 | 4 | 0 | 4 | [cosmic-social-distancing.cfg](../mod/locale/ru/cosmic-social-distancing.cfg) |
 | [Crystalline-Library](https://mods.factorio.com/mod/Crystalline-Library/downloads) | 1.0.2 | 50 | 1 | 48 | [crystalline-library.cfg](../mod/locale/ru/crystalline-library.cfg) |
 | [dea-dia-system-beomyo](https://mods.factorio.com/mod/dea-dia-system-beomyo/downloads) | 0.37.1 | 285 | 104 | 288 | [dea-dia-system-beomyo.cfg](../mod/locale/ru/dea-dia-system-beomyo.cfg) |
@@ -287,14 +314,14 @@
 | [even-distribution-updated](https://mods.factorio.com/mod/even-distribution-updated/downloads) | 1.0.3 | 60 | 3 | 29 | [even-distribution-updated.cfg](../mod/locale/ru/even-distribution-updated.cfg) |
 | [far-reach](https://mods.factorio.com/mod/far-reach/downloads) | 2.1.0 | 12 | 11 | 12 | [far-reach.cfg](../mod/locale/ru/far-reach.cfg) |
 | [Flare Stack](https://mods.factorio.com/mod/Flare%20Stack/downloads) | 4.3.1 | 21 | 0 | 18 | [flare-stack.cfg](../mod/locale/ru/flare-stack.cfg) |
-| [flib](https://mods.factorio.com/mod/flib/downloads) | 0.17.2 | 10 | 1 | 3 | [flib.cfg](../mod/locale/ru/flib.cfg) |
+| [flib](https://mods.factorio.com/mod/flib/downloads) | 0.17.2 | 10 | 1 | 4 | [flib.cfg](../mod/locale/ru/flib.cfg) |
 | [Flow Control](https://mods.factorio.com/mod/Flow%20Control/downloads) | 3.2.4 | 9 | 1 | 9 | [flow-control.cfg](../mod/locale/ru/flow-control.cfg) |
 | [flow-config](https://mods.factorio.com/mod/flow-config/downloads) | 3.1.11 | 12 | 1 | 8 | [flow-config.cfg](../mod/locale/ru/flow-config.cfg) |
 | [FluidMustFlow](https://mods.factorio.com/mod/FluidMustFlow/downloads) | 1.5.1 | 28 | 2 | 19 | [fluidmustflow.cfg](../mod/locale/ru/fluidmustflow.cfg) |
 | [helmod](https://mods.factorio.com/mod/helmod/downloads) | 2.4.4 | 866 | 362 | 412 | [helmod.cfg](../mod/locale/ru/helmod.cfg) |
 | [Igrys](https://mods.factorio.com/mod/Igrys/downloads) | 1.5.43 | 113 | 26 | 44 | [igrys.cfg](../mod/locale/ru/igrys.cfg) |
 | [Immersive-Space](https://mods.factorio.com/mod/Immersive-Space/downloads) | 1.0.1 | 263 | 81 | 84 | [immersive-space.cfg](../mod/locale/ru/immersive-space.cfg) |
-| [informatron](https://mods.factorio.com/mod/informatron/downloads) | 0.5.0 | 45 | 4 | 21 | [informatron.cfg](../mod/locale/ru/informatron.cfg) |
+| [informatron](https://mods.factorio.com/mod/informatron/downloads) | 0.5.0 | 45 | 4 | 22 | [informatron.cfg](../mod/locale/ru/informatron.cfg) |
 | [inventory-mover](https://mods.factorio.com/mod/inventory-mover/downloads) | 0.1.7 | 4 | 0 | 4 | [inventory-mover.cfg](../mod/locale/ru/inventory-mover.cfg) |
 | [khaosbioprocessinggroup](https://mods.factorio.com/mod/khaosbioprocessinggroup/downloads) | 2.2.1 | 3 | 0 | 3 | [khaosbioprocessinggroup.cfg](../mod/locale/ru/khaosbioprocessinggroup.cfg) |
 | [koboldengineer](https://mods.factorio.com/mod/koboldengineer/downloads) | 1.0.2 | 6 | 0 | 6 | [koboldengineer.cfg](../mod/locale/ru/koboldengineer.cfg) |
@@ -307,7 +334,7 @@
 | [machine-upgrades](https://mods.factorio.com/mod/machine-upgrades/downloads) | 0.69.24 | 12 | 2 | 12 | [machine-upgrades.cfg](../mod/locale/ru/machine-upgrades.cfg) |
 | [maglev-straightaways](https://mods.factorio.com/mod/maglev-straightaways/downloads) | 0.1.3 | 12 | 1 | 12 | [maglev-straightaways.cfg](../mod/locale/ru/maglev-straightaways.cfg) |
 | [manual-inventory-sort](https://mods.factorio.com/mod/manual-inventory-sort/downloads) | 21.3.0 | 34 | 2 | 27 | [manual-inventory-sort.cfg](../mod/locale/ru/manual-inventory-sort.cfg) |
-| [maraxsis](https://mods.factorio.com/mod/maraxsis/downloads) | 1.43.2 | 246 | 65 | 126 | [maraxsis.cfg](../mod/locale/ru/maraxsis.cfg) |
+| [maraxsis](https://mods.factorio.com/mod/maraxsis/downloads) | 1.43.2 | 246 | 65 | 127 | [maraxsis.cfg](../mod/locale/ru/maraxsis.cfg) |
 | [metal-and-stars-beomyo](https://mods.factorio.com/mod/metal-and-stars-beomyo/downloads) | 0.1.23 | 395 | 122 | 246 | [metal-and-stars-beomyo.cfg](../mod/locale/ru/metal-and-stars-beomyo.cfg) |
 | [mferrari_lib](https://mods.factorio.com/mod/mferrari_lib/downloads) | 0.7.9 | 46 | 2 | 46 | [mferrari-lib.cfg](../mod/locale/ru/mferrari-lib.cfg) |
 | [MilitaryMK2SciencePack](https://mods.factorio.com/mod/MilitaryMK2SciencePack/downloads) | 4.3.2 | 18 | 3 | 21 | [militarymk2sciencepack.cfg](../mod/locale/ru/militarymk2sciencepack.cfg) |
@@ -317,11 +344,11 @@
 | [ModuleInserterSimplified](https://mods.factorio.com/mod/ModuleInserterSimplified/downloads) | 2.2.0 | 16 | 5 | 10 | [moduleinsertersimplified.cfg](../mod/locale/ru/moduleinsertersimplified.cfg) |
 | [moon-eneas](https://mods.factorio.com/mod/moon-eneas/downloads) | 1.0.10 | 827 | 150 | 825 | [moon-eneas.cfg](../mod/locale/ru/moon-eneas.cfg), [moon-eneas-dialogue.cfg](../mod/locale/ru/moon-eneas-dialogue.cfg), [moon-eneas-informatron.cfg](../mod/locale/ru/moon-eneas-informatron.cfg) |
 | [Moshine](https://mods.factorio.com/mod/Moshine/downloads) | 1.2.14 | 277 | 88 | 230 | [moshine.cfg](../mod/locale/ru/moshine.cfg) |
-| [Muria](https://mods.factorio.com/mod/Muria/downloads) | 1.12.0 | 266 | 152 | 175 | [muria.cfg](../mod/locale/ru/muria.cfg) |
-| [Paracelsin](https://mods.factorio.com/mod/Paracelsin/downloads) | 1.13.6 | 137 | 57 | 61 | [paracelsin.cfg](../mod/locale/ru/paracelsin.cfg) |
+| [Muria](https://mods.factorio.com/mod/Muria/downloads) | 1.12.0 | 266 | 152 | 176 | [muria.cfg](../mod/locale/ru/muria.cfg) |
+| [Paracelsin](https://mods.factorio.com/mod/Paracelsin/downloads) | 1.13.6 | 137 | 57 | 62 | [paracelsin.cfg](../mod/locale/ru/paracelsin.cfg) |
 | [pipe_plus](https://mods.factorio.com/mod/pipe_plus/downloads) | 0.3.3 | 2 | 0 | 9 | [pipe-plus.cfg](../mod/locale/ru/pipe-plus.cfg) |
-| [planet-crucible](https://mods.factorio.com/mod/planet-crucible/downloads) | 1.2.22 | 272 | 49 | 58 | [planet-crucible.cfg](../mod/locale/ru/planet-crucible.cfg) |
-| [planet-difficulty-tiers](https://mods.factorio.com/mod/planet-difficulty-tiers/downloads) | 1.0.6 | 24 | 1 | 11 | [planet-difficulty-tiers.cfg](../mod/locale/ru/planet-difficulty-tiers.cfg) |
+| [planet-crucible](https://mods.factorio.com/mod/planet-crucible/downloads) | 1.2.22 | 272 | 49 | 59 | [planet-crucible.cfg](../mod/locale/ru/planet-crucible.cfg) |
+| [planet-difficulty-tiers](https://mods.factorio.com/mod/planet-difficulty-tiers/downloads) | 1.0.6 | 24 | 1 | 12 | [planet-difficulty-tiers.cfg](../mod/locale/ru/planet-difficulty-tiers.cfg) |
 | [planet-muluna](https://mods.factorio.com/mod/planet-muluna/downloads) | 2.9.22 | 369 | 137 | 197 | [planet-muluna.cfg](../mod/locale/ru/planet-muluna.cfg) |
 | [planetaris-arig](https://mods.factorio.com/mod/planetaris-arig/downloads) | 1.1.47 | 204 | 75 | 114 | [planetaris-arig.cfg](../mod/locale/ru/planetaris-arig.cfg) |
 | [planetaris-dyes](https://mods.factorio.com/mod/planetaris-dyes/downloads) | 1.0.8 | 80 | 41 | 81 | [planetaris-dyes.cfg](../mod/locale/ru/planetaris-dyes.cfg) |
@@ -332,20 +359,20 @@
 | [QueueToFrontLimited](https://mods.factorio.com/mod/QueueToFrontLimited/downloads) | 2.1.0 | 8 | 6 | 8 | [queue-to-front-limited.cfg](../mod/locale/ru/queue-to-front-limited.cfg) |
 | [RateCalculator](https://mods.factorio.com/mod/RateCalculator/downloads) | 3.4.2 | 66 | 29 | 33 | [ratecalculator.cfg](../mod/locale/ru/ratecalculator.cfg) |
 | [rec-blue-plus](https://mods.factorio.com/mod/rec-blue-plus/downloads) | 1.5.3 | 175 | 89 | 91 | [rec-blue-plus.cfg](../mod/locale/ru/rec-blue-plus.cfg) |
-| [RecipeBook](https://mods.factorio.com/mod/RecipeBook/downloads) | 5.2.1 | 30 | 2 | 14 | [recipebook.cfg](../mod/locale/ru/recipebook.cfg) |
+| [RecipeBook](https://mods.factorio.com/mod/RecipeBook/downloads) | 5.2.1 | 30 | 2 | 15 | [recipebook.cfg](../mod/locale/ru/recipebook.cfg) |
 | [Redrawn-Space-Connections](https://mods.factorio.com/mod/Redrawn-Space-Connections/downloads) | 2.5.4 | 4 | 1 | 4 | [redrawn-space-connections.cfg](../mod/locale/ru/redrawn-space-connections.cfg) |
 | [Return-Inserter](https://mods.factorio.com/mod/Return-Inserter/downloads) | 1.0.2 | 6 | 0 | 6 | [return-inserter.cfg](../mod/locale/ru/return-inserter.cfg) |
 | [rigor-module](https://mods.factorio.com/mod/rigor-module/downloads) | 2.0.4 | 51 | 0 | 14 | [rigor-module.cfg](../mod/locale/ru/rigor-module.cfg) |
 | [Robocharger-Updated](https://mods.factorio.com/mod/Robocharger-Updated/downloads) | 0.0.2 | 20 | 7 | 16 | [robocharger-updated.cfg](../mod/locale/ru/robocharger-updated.cfg) |
 | [RocketCargoInsertion](https://mods.factorio.com/mod/RocketCargoInsertion/downloads) | 1.2.0 | 19 | 0 | 19 | [rocketcargoinsertion.cfg](../mod/locale/ru/rocketcargoinsertion.cfg) |
 | [RPGsystem](https://mods.factorio.com/mod/RPGsystem/downloads) | 2.1.3 | 111 | 75 | 103 | [rpgsystem.cfg](../mod/locale/ru/rpgsystem.cfg) |
-| [rubia](https://mods.factorio.com/mod/rubia/downloads) | 0.69.163 | 403 | 229 | 291 | [rubia.cfg](../mod/locale/ru/rubia.cfg) |
+| [rubia](https://mods.factorio.com/mod/rubia/downloads) | 0.69.163 | 403 | 229 | 292 | [rubia.cfg](../mod/locale/ru/rubia.cfg) |
 | [SA-AtomicTank](https://mods.factorio.com/mod/SA-AtomicTank/downloads) | 1.1.2 | 38 | 2 | 38 | [sa-atomictank.cfg](../mod/locale/ru/sa-atomictank.cfg) |
 | [SchallCircuitGroup21](https://mods.factorio.com/mod/SchallCircuitGroup21/downloads) | 2.0.2 | 6 | 0 | 8 | [schallcircuitgroup21.cfg](../mod/locale/ru/schallcircuitgroup21.cfg) |
 | [SchallTransportGroup21](https://mods.factorio.com/mod/SchallTransportGroup21/downloads) | 2.0.3 | 5 | 0 | 7 | [schalltransportgroup21.cfg](../mod/locale/ru/schalltransportgroup21.cfg) |
 | [science-tab](https://mods.factorio.com/mod/science-tab/downloads) | 1.14.3 | 7 | 2 | 7 | [science-tab.cfg](../mod/locale/ru/science-tab.cfg) |
 | [se-space-trains](https://mods.factorio.com/mod/se-space-trains/downloads) | 1.1.5 | 37 | 0 | 36 | [se-space-trains.cfg](../mod/locale/ru/se-space-trains.cfg) |
-| [secretas](https://mods.factorio.com/mod/secretas/downloads) | 1.0.38 | 114 | 4 | 46 | [secretas.cfg](../mod/locale/ru/secretas.cfg) |
+| [secretas](https://mods.factorio.com/mod/secretas/downloads) | 1.0.38 | 114 | 4 | 47 | [secretas.cfg](../mod/locale/ru/secretas.cfg) |
 | [shchierbin](https://mods.factorio.com/mod/shchierbin/downloads) | 0.3.19 | 156 | 20 | 105 | [shchierbin.cfg](../mod/locale/ru/shchierbin.cfg) |
 | [skewer-combustion-furnace](https://mods.factorio.com/mod/skewer-combustion-furnace/downloads) | 1.0.0 | 5 | 1 | 5 | [skewer-combustion-furnace.cfg](../mod/locale/ru/skewer-combustion-furnace.cfg) |
 | [skewer-electrolyzer](https://mods.factorio.com/mod/skewer-electrolyzer/downloads) | 1.0.0 | 5 | 1 | 5 | [skewer-electrolyzer.cfg](../mod/locale/ru/skewer-electrolyzer.cfg) |
@@ -367,7 +394,7 @@
 | [TrashChest](https://mods.factorio.com/mod/TrashChest/downloads) | 1.1.0 | 6 | 0 | 6 | [trashchest.cfg](../mod/locale/ru/trashchest.cfg) |
 | [TwoMoreTurrets](https://mods.factorio.com/mod/TwoMoreTurrets/downloads) | 4.3.1 | 30 | 8 | 34 | [twomoreturrets.cfg](../mod/locale/ru/twomoreturrets.cfg) |
 | [VehicleSnap](https://mods.factorio.com/mod/VehicleSnap/downloads) | 2.0.4 | 7 | 0 | 7 | [vehiclesnap.cfg](../mod/locale/ru/vehiclesnap.cfg) |
-| [visible-planets](https://mods.factorio.com/mod/visible-planets/downloads) | 1.8.2 | 50 | 24 | 33 | [visible-planets.cfg](../mod/locale/ru/visible-planets.cfg) |
+| [visible-planets](https://mods.factorio.com/mod/visible-planets/downloads) | 1.8.2 | 50 | 24 | 34 | [visible-planets.cfg](../mod/locale/ru/visible-planets.cfg) |
 
 ## Названия и описания в меню
 
@@ -420,7 +447,7 @@
 
 ## Шесть модов вне подборки
 
-Этих модов нет в предоставленной подборке. Проверены 398 строк, вошедших
+Этих модов нет в предоставленной подборке. Проверены 399 строк, вошедших
 в пакет. Исправлена 131 строка. Для трёх модов по-прежнему нужна сверка
 с полными локализациями соответствующих версий.
 
@@ -430,7 +457,7 @@
 | 0.16.5 | [EON-FulgoraDiscovered 0.16.5](https://mods.factorio.com/mod/EON-FulgoraDiscovered/downloads) | 24 | 18 | 24 | Сверено. |
 | 2.2.0 | [exotic-space-industries 3.2.6](https://mods.factorio.com/mod/exotic-space-industries/downloads) | 2 | 0 | 2 | **Частично.** В 3.2.0 проверено наличие встроенного перевода. В пакете остались название и описание. |
 | 2.7.7 | [factorioplus 2.12.9](https://mods.factorio.com/mod/factorioplus/downloads) | 2 | 0 | 2 | **Частично.** Проверен встроенный перевод 2.9.6. Старые исправления процентов и кузницы больше не применяются. |
-| 2.8.1 | [lignumis 2.14.0](https://mods.factorio.com/mod/lignumis/downloads) | 9 | 2 | 9 | Сверено. |
+| 2.8.1 | [lignumis 2.14.0](https://mods.factorio.com/mod/lignumis/downloads) | 9 | 2 | 10 | Сверено. |
 | 0.2.2 | [planet_erimos_prime 0.2.2](https://mods.factorio.com/mod/planet_erimos_prime/downloads) | 86 | 26 | 86 | Сверено. |
 
 Для частичной сверки использовались [списки ключей версий](https://github.com/Polar-Zero/Factorio_SimpleKoreanLocale/tree/main/locale/ko),
