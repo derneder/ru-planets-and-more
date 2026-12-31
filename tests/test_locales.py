@@ -64,6 +64,47 @@ class LocaleTests(unittest.TestCase):
                 key = 'string-mod-setting.sp-spiderling-requires-fuel-' + option
                 self.assertEqual(labels.get(key), expected)
 
+    def test_settings_keep_case_and_spaces_from_allowed_values(self):
+        labels = {key: value for key, value, _ in entries()}
+        for option in ('atp-custom-colors-enable-Priority', 'Schall-CGP-order-aw',
+                       'fb-spawn-planet-aquilo', 'mmk2sp-pack-cost-hard',
+                       'kr-main-menu-background-Krastorio THE FACTORY MUST GROW',
+                       'tmt-canon-turret-resistances-light fire resistance'):
+            with self.subTest(option=option):
+                self.assertRegex(labels.get('string-mod-setting.' + option, ''), '[а-яА-Я]')
+
+    def test_equipment_descriptions_are_specific_to_the_item(self):
+        labels = {key: value for key, value, _ in entries()}
+        self.assertNotIn('equipment-description.energy-absorber-equipment', labels)
+        self.assertIn('Теслы', labels.get('equipment-description.kr-energy-absorber-equipment', ''))
+        self.assertIn('вместимость', labels['equipment-description.kr-cargo-expansion-equipment'])
+
+    def test_pipe_plus_controls_and_startup_setting(self):
+        labels = {key: value for key, value, _ in entries()}
+        actions = ('rotate-right', 'rotate-left', 'rotate-underground-right',
+                   'rotate-underground-left', 'add-connection', 'remove-connection')
+        self.assertEqual(len({labels['controls.pipeplus-' + action] for action in actions}), 6)
+        self.assertIn('[item=pipe-to-ground]', labels['mod-setting-name.direct-placement'])
+
+    def test_factoriopedia_bindings_have_translations(self):
+        source = (ROOT / 'mod' / 'data-final-fixes.lua').read_text(encoding='utf-8')
+        # У вариантов для Cubium и у альтернативной выплавки общий текст
+        # с основным рецептом. Третий параметр содержит его имя.
+        calls = re.findall(r'^  factoriopedia\("([^"]+)", "[^"]+"(?:, "([^"]+)")?\)$',
+                           source, re.MULTILINE)
+        names = {recipe for recipe, _ in calls}
+        self.assertIn('golden-science-pack-cubic', names)
+        self.assertIn('electrochemical-science-pack-cubic', names)
+        self.assertEqual(len(names), len(calls))
+        translated = {key.removeprefix('rpam-factoriopedia.') for key, _, _ in entries()
+                      if key.startswith('rpam-factoriopedia.')}
+        self.assertEqual({alias or recipe for recipe, alias in calls}, translated)
+
+    def test_generated_incineration_names_keep_ingredient(self):
+        labels = {key: value for key, value, _ in entries()}
+        for key in ('rpam-flare.flaring', 'rpam-flare.incineration'):
+            self.assertEqual(labels[key].count('__1__'), 1)
+
     def test_mod_cards_use_dependency_ids(self):
         info = json.loads((ROOT / 'mod' / 'info.json').read_text(encoding='utf-8'))
         ids = {dep.removeprefix('? ') for dep in info['dependencies']}
