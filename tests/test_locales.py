@@ -132,6 +132,12 @@ class LocaleTests(unittest.TestCase):
                 self.assertRegex(value[1:], r'^ \S')
                 self.assertFalse(any(mark in value[1:] for mark in all_markers))
 
+    def test_tenebris_marker_stays_in_mod_menu(self):
+        # Встроенный перевод Tenebris Prime 1.3.22 добавляет ○🌐 и к имени планеты.
+        labels = {key: value for key, value, _ in entries()}
+        self.assertEqual(labels.get('space-location-name.tenebris'), 'Тенебрис')
+        self.assertEqual(labels['mod-name.tenebris-prime'], '○ Тенебрис Прайм')
+
     def test_mod_title_markers_by_purpose(self):
         titles = {key.removeprefix('mod-name.'): value for key, value, _ in entries()
                   if key.startswith('mod-name.')}
